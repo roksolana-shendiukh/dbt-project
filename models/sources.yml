@@ -1,0 +1,34 @@
+version: 2
+
+sources:
+  - name: airshero_landing
+    database: airshero-b81e4
+    schema: airshero_landing
+    tables:
+      - name: dbo_Country
+      - name: dbo_City
+      - name: dbo_Airport
+      - name: dbo_Alliance
+      - name: dbo_Airline
+      - name: dbo_AirfleetManufacturer
+      - name: dbo_Airfleet
+      - name: dbo_Route
+      - name: dbo_Flight
+      - name: dbo_FlightStatus
+      - name: dbo_FlightOperationStatus
+      - name: dbo_FlightOperationState
+      - name: dbo_FlightOperation
+      - name: dbo_Schedule
+      - name: dbo_DaySchedule
+      - name: dbo_FlightSchedule
+      - name: dbo_FlightScheduleDaySchedule
+      - name: dbo_ScheduledFlight
+      - name: dbo_BookingItem
+      - name: dbo_FlightPrice
+      - name: dbo_CheckinInPayment
+      - name: dbo_BaggageUnit
+      - name: dbo_BaggageUnitCheckInPayment
+      - name: dbo_BaggageOptionInFlight
+      - name: dbo_BaggagePricingInFlight
+      - name: dbo_BoardingPass
+      - name: dbo_CheckInAgentFlightOperation
