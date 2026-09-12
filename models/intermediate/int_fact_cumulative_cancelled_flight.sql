@@ -46,10 +46,10 @@ select
 
     f.flight_sk,
 
-    b.departs_date,
-    date(b.updated_at) as cancelled_date,
-    b.sales_start_date as flight_start_date,
-    pc.previous_cancelled_date,
+    {{ generate_sk('b.departs_date') }} as departs_date_id,
+    {{ generate_sk('date(b.updated_at)') }} as cancelled_date_id,
+    {{ generate_sk('b.sales_start_date') }} as flight_start_date_id,
+    {{ generate_sk('pc.previous_cancelled_date') }} as previous_cancelled_date_id,
 
     time(b.updated_at) as cancelled_time,
     sch.schedule_departure_time as departs_time,
@@ -80,8 +80,6 @@ select
     coalesce(ba.count_of_ordered_baggage_unit, 0) as count_of_ordered_baggage_unit
 
 from base as b
-left join {{ ref('stg_flight') }} as fl
-    on fl.flight_id = b.flight_id
 left join {{ ref('int_flight_prepared') }} as f
     on f.flight_bk = b.flight_id
 left join {{ ref('stg_flight_schedule') }} as fsch
