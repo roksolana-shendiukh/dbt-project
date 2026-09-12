@@ -32,3 +32,4 @@ sources:
       - name: dbo_BaggagePricingInFlight
       - name: dbo_BoardingPass
       - name: dbo_CheckInAgentFlightOperation
+      - name: dbo_DayForSchedule
