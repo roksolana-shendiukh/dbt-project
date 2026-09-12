@@ -55,6 +55,9 @@ left join {{ ref('stg_flight_schedule_day_schedule') }} as fsds
     on fsds.flight_schedule_id = fsch.flight_schedule_id
 left join {{ ref('stg_day_schedule') }} as ds
     on ds.day_schedule_id = fsds.day_schedule_id
+left join {{ ref('stg_day_for_schedule') }} as dfs
+    on dfs.day_id = ds.day_id
+    and dfs.day_name = format_date('%A', date(fo.actual_departure_date_time))
 left join {{ ref('stg_schedule') }} as sch
     on sch.schedule_id = ds.schedule_id
 left join {{ ref('int_flight_sales_agg') }} as sa
