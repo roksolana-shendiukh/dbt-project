@@ -1,13 +1,13 @@
 select
     {{ generate_sk('fo.flight_operation_id') }} as completed_flight_sk,
 
-    fp.aircraft_sk,
+    ap.aircraft_sk,
     fp.flight_sk,
 
-    sf.sales_start_date as flight_start_date,
-    sf.departs_date,
-    date(fo.actual_departure_date_time) as actual_departure_date,
-    date(fo.actual_arrival_date_time) as actual_arrival_date,
+    {{ generate_sk('sf.sales_start_date') }} as flight_start_date_id,
+    {{ generate_sk('sf.departs_date') }} as departs_date_id,
+    {{ generate_sk('date(fo.actual_departure_date_time)') }} as actual_departure_date_id,
+    {{ generate_sk('date(fo.actual_arrival_date_time)') }} as actual_arrival_date_id,
 
     sch.schedule_departure_time as planned_departure_time,
     sch.schedule_arrival_time as planned_arrival_time,
