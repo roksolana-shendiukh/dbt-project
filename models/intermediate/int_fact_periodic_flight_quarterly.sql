@@ -1,4 +1,5 @@
 select
+    {{ generate_sk('concat(qp.quarter_sk, fp.flight_sk)') }} as periodic_flight_sk,
     qp.quarter_sk,
     fp.flight_sk,
 
