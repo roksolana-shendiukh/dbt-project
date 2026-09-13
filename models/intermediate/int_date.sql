@@ -16,7 +16,7 @@ with date_spine as (
 )
 
 select
-    {{ generate_sk('date_day') }} as date_id,
+    cast(format_date('%Y%m%d', date_day) as int64) as date_id,
     date_day as date_actual,
     extract(day from date_day) as day_number,
     format_date('%A', date_day) as day_name,
