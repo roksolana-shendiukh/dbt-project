@@ -1,5 +1,5 @@
 select
-    {{ generate_sk("concat('Q', cast(extract(quarter from sf.departs_date) as string), cast(extract(year from sf.departs_date) as string))") }} as quarter_sk,
+    qp.quarter_sk,
     fp.flight_sk,
 
     count(distinct sf.schedule_flight_id) as scheduled_flights_count,
@@ -40,6 +40,9 @@ left join {{ ref('int_flight_prepared') }} as fp
     on fp.flight_bk = f.flight_id
 left join {{ ref('int_aircraft_prepared') }} as ap
     on ap.aircraft_bk = f.airfleet_id
+left join {{ ref('int_quarter_prepared') }} as qp
+    on qp.quarter = concat('Q', cast(extract(quarter from sf.departs_date) as string))
+    and qp.year = extract(year from sf.departs_date)
 left join {{ ref('stg_flight_operation') }} as fo
     on fo.schedule_flight_id = sf.schedule_flight_id
 left join {{ ref('stg_flight_schedule') }} as fsch
@@ -61,6 +64,5 @@ left join {{ ref('int_flight_baggage_agg') }} as ba
 where sf.departs_date < current_date()
 
 group by
-    fp.flight_sk,
-    extract(quarter from sf.departs_date),
-    extract(year from sf.departs_date)
+    qp.quarter_sk,
+    fp.flight_sk
