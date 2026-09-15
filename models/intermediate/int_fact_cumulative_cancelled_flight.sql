@@ -49,7 +49,7 @@ select
     {{ generate_sk('b.departs_date') }} as departs_date_id,
     {{ generate_sk('date(b.updated_at)') }} as cancelled_date_id,
     {{ generate_sk('b.sales_start_date') }} as flight_start_date_id,
-    {{ generate_sk('pc.previous_cancelled_date') }} as previous_cancelled_date_id,
+    {{ generate_sk('coalesce(pc.previous_cancelled_date, date(b.updated_at))') }} as previous_cancelled_date_id,
 
     time(b.updated_at) as cancelled_time,
     sch.schedule_departure_time as departs_time,
