@@ -51,6 +51,9 @@ left join {{ ref('int_aircraft_prepared') }} as ap
     on ap.aircraft_bk = f.airfleet_id
 left join {{ ref('stg_flight_schedule') }} as fsch
     on fsch.flight_id = f.flight_id
+left join {{ ref('stg_flight_season') }} as fsn
+    on fsn.flight_season_id = fsch.flight_season_id
+    and date(fo.actual_departure_date_time) between fsn.season_start_date and fsn.season_end_date
 left join {{ ref('stg_flight_schedule_day_schedule') }} as fsds
     on fsds.flight_schedule_id = fsch.flight_schedule_id
 left join {{ ref('stg_day_schedule') }} as ds
