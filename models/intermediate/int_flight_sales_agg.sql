@@ -34,7 +34,7 @@ select
     t.count_of_tickets_sold,
     t.tickets_revenue,
     p.count_of_registered_passenger,
-    round(p.count_of_registered_passenger * 100.0 / nullif(af.seat_capacity, 0), 2) as occupancy_rate
+    round(p.count_of_registered_passenger * 100.0 / nullif(ap.seat_capacity, 0), 2) as occupancy_rate
 
 from {{ ref('stg_flight_operation') }} as fo
 left join {{ ref('stg_scheduled_flight') }} as sf
@@ -45,5 +45,7 @@ left join passengers as p
     on p.flight_operation_id = fo.flight_operation_id
 left join {{ ref('stg_flight') }} as f
     on f.flight_id = sf.flight_id
-left join {{ ref('int_aircraft_prepared') }} as af
-    on af.aircraft_bk = f.airfleet_id
+left join {{ ref('stg_airfleet') }} as af
+    on af.airfleet_id = f.airfleet_id
+left join {{ ref('int_aircraft_prepared') }} as ap
+    on ap.aircraft_bk = af.aircraft_model

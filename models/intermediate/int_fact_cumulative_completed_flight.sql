@@ -47,8 +47,10 @@ left join {{ ref('stg_flight') }} as f
     on f.flight_id = sf.flight_id
 left join {{ ref('int_flight_prepared') }} as fp
     on fp.flight_bk = f.flight_id
+left join {{ ref('stg_airfleet') }} as af
+    on af.airfleet_id = f.airfleet_id
 left join {{ ref('int_aircraft_prepared') }} as ap
-    on ap.aircraft_bk = f.airfleet_id
+    on ap.aircraft_bk = af.aircraft_model
 left join {{ ref('stg_flight_schedule') }} as fsch
     on fsch.flight_id = f.flight_id
 left join {{ ref('stg_flight_season') }} as fsn
