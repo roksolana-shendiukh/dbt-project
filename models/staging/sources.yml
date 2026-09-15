@@ -33,3 +33,4 @@ sources:
       - name: dbo_BoardingPass
       - name: dbo_CheckInAgentFlightOperation
       - name: dbo_DayForSchedule
+      - name: dbo_FlightSeason
