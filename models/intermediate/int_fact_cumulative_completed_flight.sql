@@ -4,10 +4,10 @@ select
     ap.aircraft_sk,
     fp.flight_sk,
 
-    {{ generate_sk('sf.sales_start_date') }} as flight_start_date_id,
-    {{ generate_sk('sf.departs_date') }} as departs_date_id,
-    {{ generate_sk('date(fo.actual_departure_date_time)') }} as actual_departure_date_id,
-    {{ generate_sk('date(fo.actual_arrival_date_time)') }} as actual_arrival_date_id,
+    cast(format_date('%Y%m%d', sf.sales_start_date) as int64) as flight_start_date_id,
+    cast(format_date('%Y%m%d', sf.departs_date) as int64) as departs_date_id,
+    cast(format_date('%Y%m%d', date(fo.actual_departure_date_time)) as int64) as actual_departure_date_id,
+    cast(format_date('%Y%m%d', date(fo.actual_arrival_date_time)) as int64) as actual_arrival_date_id,
 
     sch.schedule_departure_time as planned_departure_time,
     sch.schedule_arrival_time as planned_arrival_time,
