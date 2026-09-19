@@ -15,8 +15,8 @@ select
     time(fo.actual_departure_date_time) as actual_departure_time,
     time(fo.actual_arrival_date_time) as actual_arrival_time,
 
-    timestamp_diff(fo.actual_departure_date_time, timestamp(datetime(sf.departs_date, sch.schedule_departure_time)), minute) as departure_deviation_from_schedule_m,
-    timestamp_diff(fo.actual_arrival_date_time, timestamp(datetime(sf.departs_date, sch.schedule_arrival_time)), minute) as arrival_deviation_from_schedule_m,
+    datetime_diff(fo.actual_departure_date_time, datetime(sf.departs_date, sch.schedule_departure_time), minute) as departure_deviation_from_schedule_m,
+    datetime_diff(fo.actual_arrival_date_time, datetime(sf.departs_date, sch.schedule_arrival_time), minute) as arrival_deviation_from_schedule_m,
 
     time_diff(fo.boarding_end_time, fo.boarding_start_time, minute) as duration_of_boarding_m,
     time_diff(fo.baggage_loading_end_time, fo.baggage_loading_start_time, minute) as duration_of_baggage_landing_m,
@@ -32,9 +32,9 @@ select
     sa.occupancy_rate,
 
     round(time_diff(f.flight_duration, time(0,0,0), second) / 3600.0, 2) as scheduled_flight_duration_h,
-    round(timestamp_diff(fo.actual_arrival_date_time, fo.actual_departure_date_time, minute) / 60.0, 2) as actual_flight_duration_h,
+    round(datetime_diff(fo.actual_arrival_date_time, fo.actual_departure_date_time, minute) / 60.0, 2) as actual_flight_duration_h,
     round(
-        (timestamp_diff(fo.actual_arrival_date_time, fo.actual_departure_date_time, minute) / 60.0)
+        (datetime_diff(fo.actual_arrival_date_time, fo.actual_departure_date_time, minute) / 60.0)
         - (time_diff(f.flight_duration, time(0,0,0), second) / 3600.0)
     , 2) as actual_duration_difference_h
 

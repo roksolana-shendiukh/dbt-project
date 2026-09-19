@@ -7,10 +7,10 @@ with base as (
         sf.sales_start_date,
         sf.departs_date,
         fo.flight_operation_id,
-        fo.boarding_start_time,
-        fo.boarding_end_time,
-        fo.baggage_loading_start_time,
-        fo.baggage_loading_end_time,
+        fo.boarding_start_datetime,
+        fo.boarding_end_datetime,
+        fo.baggage_loading_start_datetime,
+        fo.baggage_loading_end_datetime,
         fos.flight_operation_state_description
 
     from {{ ref('stg_scheduled_flight') }} as sf
@@ -65,9 +65,9 @@ select
             then {{ generate_sk("'Auto-scheduled'") }}
         when b.updated_at >= b.sales_start_date and b.flight_operation_id is null
             then {{ generate_sk("'Scheduled'") }}
-        when b.boarding_start_time is not null and b.boarding_end_time is null
+        when b.boarding_start_datetime is not null and b.boarding_end_datetime is null
             then {{ generate_sk("'Boarding'") }}
-        when b.baggage_loading_start_time is not null and b.baggage_loading_end_time is null
+        when b.baggage_loading_start_datetime is not null and b.baggage_loading_end_datetime is null
             then {{ generate_sk("'Baggage Loading'") }}
         else {{ generate_sk("'Scheduled'") }}
     end as cancellation_stage_sk,

@@ -8,23 +8,23 @@ select
 
     sum(case
         when fo.flight_operation_id is not null
-        and timestamp_diff(fo.actual_departure_date_time, timestamp(datetime(date(fo.actual_departure_date_time), sch.schedule_departure_time)), minute) < -10
+        and datetime_diff(fo.actual_departure_date_time, datetime(date(fo.actual_departure_date_time), sch.schedule_departure_time), minute) < -10
         then 1 else 0
     end) as early_departure_count,
 
     sum(case
         when fo.flight_operation_id is not null
-        and timestamp_diff(fo.actual_departure_date_time, timestamp(datetime(date(fo.actual_departure_date_time), sch.schedule_departure_time)), minute) > 30
+        and datetime_diff(fo.actual_departure_date_time, datetime(date(fo.actual_departure_date_time), sch.schedule_departure_time), minute) > 30
         then 1 else 0
     end) as delayed_departure_count,
 
-    round(avg(timestamp_diff(fo.actual_arrival_date_time, fo.actual_departure_date_time, minute)) / 60.0, 2) as avg_flight_duration_h,
+    round(avg(datetime_diff(fo.actual_arrival_date_time, fo.actual_departure_date_time, minute)) / 60.0, 2) as avg_flight_duration_h,
 
-    round(avg(timestamp_diff(fo.actual_departure_date_time, timestamp(datetime(date(fo.actual_departure_date_time), sch.schedule_departure_time)), minute)), 2) as avg_departure_deviation_m,
+    round(avg(datetime_diff(fo.actual_departure_date_time, datetime(date(fo.actual_departure_date_time), sch.schedule_departure_time), minute)), 2) as avg_departure_deviation_m,
 
-    round(avg(timestamp_diff(fo.actual_arrival_date_time, timestamp(datetime(date(fo.actual_arrival_date_time), sch.schedule_arrival_time)), minute)), 2) as avg_arrival_deviation_m,
+    round(avg(datetime_diff(fo.actual_arrival_date_time, datetime(date(fo.actual_arrival_date_time), sch.schedule_arrival_time), minute)), 2) as avg_arrival_deviation_m,
 
-    max(timestamp_diff(fo.actual_departure_date_time, timestamp(datetime(date(fo.actual_departure_date_time), sch.schedule_departure_time)), minute)) as max_departure_delay_m,
+    max(datetime_diff(fo.actual_departure_date_time, datetime(date(fo.actual_departure_date_time), sch.schedule_departure_time), minute)) as max_departure_delay_m,
 
     round(avg(sa.occupancy_rate), 2) as avg_occupancy_rate,
 
@@ -43,7 +43,7 @@ left join {{ ref('int_aircraft_prepared') }} as ap
     on ap.aircraft_bk = f.airfleet_id
 left join {{ ref('int_quarter_prepared') }} as qp
     on qp.quarter = concat('Q', cast(extract(quarter from sf.departs_date) as string))
-    and qp.year = extract(year from sf.departs_date)
+    and cast(qp.year as string) = cast(extract(year from sf.departs_date) as string)
 left join {{ ref('stg_flight_operation') }} as fo
     on fo.schedule_flight_id = sf.schedule_flight_id
 left join {{ ref('stg_flight_schedule') }} as fsch
