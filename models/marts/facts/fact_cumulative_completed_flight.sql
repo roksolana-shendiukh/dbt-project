@@ -1,7 +1,19 @@
+{{
+    config(
+        materialized='table',
+        partition_by={
+            "field": "departs_date",
+            "data_type": "date"
+        },
+        cluster_by=["dim_flight_sk", "dim_aircraft_sk"]
+    )
+}}
+
 select
     completed_flight_sk,
     aircraft_sk as dim_aircraft_sk,
     flight_sk as dim_flight_sk,
+    departs_date,
     flight_start_date_id as dim_flight_start_date_id,
     departs_date_id as dim_departs_date_id,
     actual_departure_date_id as dim_actual_departure_date_id,

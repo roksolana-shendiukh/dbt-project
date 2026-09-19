@@ -45,6 +45,7 @@ select
     {{ generate_sk('b.schedule_flight_id') }} as cancelled_flight_sk,
 
     f.flight_sk,
+    date(b.updated_at) as cancelled_date,
 
     cast(format_date('%Y%m%d', b.departs_date) as int64) as departs_date_id,
     cast(format_date('%Y%m%d', date(b.updated_at)) as int64) as cancelled_date_id,

@@ -1,6 +1,18 @@
+{{
+    config(
+        materialized='table',
+        partition_by={
+            "field": "cancelled_date",
+            "data_type": "date"
+        },
+        cluster_by=["cancellation_stage_sk"]
+    )
+}}
+
 select
     cancelled_flight_sk,
     flight_sk as dim_flight_sk,
+    cancelled_date,
     departs_date_id as dim_departs_date_id,
     cancelled_date_id as dim_cancelled_date_id,
     flight_start_date_id as dim_flight_start_date_id,

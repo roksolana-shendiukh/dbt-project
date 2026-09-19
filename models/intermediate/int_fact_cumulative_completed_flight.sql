@@ -3,6 +3,7 @@ select
 
     ap.aircraft_sk,
     fp.flight_sk,
+    sf.departs_date,
 
     cast(format_date('%Y%m%d', sf.sales_start_date) as int64) as flight_start_date_id,
     cast(format_date('%Y%m%d', sf.departs_date) as int64) as departs_date_id,
