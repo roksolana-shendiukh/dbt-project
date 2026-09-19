@@ -5,7 +5,7 @@
             "field": "cancelled_date",
             "data_type": "date"
         },
-        cluster_by=["cancellation_stage_sk"]
+        cluster_by=["dim_cancellation_stage_sk"]
     )
 }}
 
