@@ -1,9 +1,33 @@
-with base as (
+with schedule_lookup as (
+
+    select
+        fsch.flight_id,
+        dfs.day_name,
+        sch.schedule_departure_time,
+        sch.schedule_arrival_time
+
+    from {{ ref('stg_flight_schedule') }} as fsch
+    left join {{ ref('stg_flight_schedule_day_schedule') }} as fsds
+        on fsds.flight_schedule_id = fsch.flight_schedule_id
+    left join {{ ref('stg_day_schedule') }} as ds
+        on ds.day_schedule_id = fsds.day_schedule_id
+    left join {{ ref('stg_day_for_schedule') }} as dfs
+        on dfs.day_id = ds.day_id
+    left join {{ ref('stg_schedule') }} as sch
+        on sch.schedule_id = ds.schedule_id
+
+    qualify row_number() over (
+        partition by fsch.flight_id, dfs.day_name
+        order by fsch.flight_schedule_id desc
+    ) = 1
+
+),
+
+base as (
 
     select
         sf.schedule_flight_id,
         sf.flight_id,
-        sf.flight_schedule_id,
         sf.updated_at,
         sf.sales_start_date,
         sf.departs_date,
@@ -84,17 +108,9 @@ select
 from base as b
 left join {{ ref('int_flight_prepared') }} as f
     on f.flight_bk = b.flight_id
-left join {{ ref('stg_flight_schedule') }} as fsch
-    on fsch.flight_schedule_id = b.flight_schedule_id
-left join {{ ref('stg_flight_schedule_day_schedule') }} as fsds
-    on fsds.flight_schedule_id = fsch.flight_schedule_id
-left join {{ ref('stg_day_schedule') }} as ds
-    on ds.day_schedule_id = fsds.day_schedule_id
-left join {{ ref('stg_day_for_schedule') }} as dfs
-    on dfs.day_id = ds.day_id
-    and dfs.day_name = format_date('%A', b.departs_date)
-left join {{ ref('stg_schedule') }} as sch
-    on sch.schedule_id = ds.schedule_id
+left join schedule_lookup as sch
+    on sch.flight_id = b.flight_id
+    and sch.day_name = format_date('%A', b.departs_date)
 left join previous_cancelled as pc
     on pc.schedule_flight_id = b.schedule_flight_id
 left join {{ ref('int_flight_sales_agg') }} as sa
