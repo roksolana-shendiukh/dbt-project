@@ -3,6 +3,7 @@ with base as (
     select
         sf.schedule_flight_id,
         sf.flight_id,
+        sf.flight_schedule_id,
         sf.updated_at,
         sf.sales_start_date,
         sf.departs_date,
@@ -84,10 +85,7 @@ from base as b
 left join {{ ref('int_flight_prepared') }} as f
     on f.flight_bk = b.flight_id
 left join {{ ref('stg_flight_schedule') }} as fsch
-    on fsch.flight_id = b.flight_id
-left join {{ ref('stg_flight_season') }} as fsn
-    on fsn.flight_season_id = fsch.flight_season_id
-    and b.departs_date between fsn.season_start_date and fsn.season_end_date
+    on fsch.flight_schedule_id = b.flight_schedule_id
 left join {{ ref('stg_flight_schedule_day_schedule') }} as fsds
     on fsds.flight_schedule_id = fsch.flight_schedule_id
 left join {{ ref('stg_day_schedule') }} as ds

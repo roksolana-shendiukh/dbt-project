@@ -49,7 +49,7 @@ left join {{ ref('int_quarter_prepared') }} as qp
 left join {{ ref('stg_flight_operation') }} as fo
     on fo.schedule_flight_id = sf.schedule_flight_id
 left join {{ ref('stg_flight_schedule') }} as fsch
-    on fsch.flight_id = f.flight_id
+    on fsch.flight_schedule_id = sf.flight_schedule_id
 left join {{ ref('stg_flight_schedule_day_schedule') }} as fsds
     on fsds.flight_schedule_id = fsch.flight_schedule_id
 left join {{ ref('stg_day_schedule') }} as ds
