@@ -39,11 +39,13 @@ left join {{ ref('stg_flight') }} as f
     on f.flight_id = sf.flight_id
 left join {{ ref('int_flight_prepared') }} as fp
     on fp.flight_bk = f.flight_id
+left join {{ ref('stg_airfleet') }} as af
+    on af.airfleet_id = f.airfleet_id
 left join {{ ref('int_aircraft_prepared') }} as ap
-    on ap.aircraft_bk = f.airfleet_id
+    on ap.aircraft_bk = af.aircraft_model
 left join {{ ref('int_quarter_prepared') }} as qp
     on qp.quarter = concat('Q', cast(extract(quarter from sf.departs_date) as string))
-    and cast(qp.year as string) = cast(extract(year from sf.departs_date) as string)
+    and cast(qp.year as int64) = extract(year from sf.departs_date)
 left join {{ ref('stg_flight_operation') }} as fo
     on fo.schedule_flight_id = sf.schedule_flight_id
 left join {{ ref('stg_flight_schedule') }} as fsch

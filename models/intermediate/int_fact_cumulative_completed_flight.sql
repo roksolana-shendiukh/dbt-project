@@ -18,8 +18,8 @@ select
     datetime_diff(fo.actual_departure_date_time, datetime(sf.departs_date, sch.schedule_departure_time), minute) as departure_deviation_from_schedule_m,
     datetime_diff(fo.actual_arrival_date_time, datetime(sf.departs_date, sch.schedule_arrival_time), minute) as arrival_deviation_from_schedule_m,
 
-    time_diff(fo.boarding_end_time, fo.boarding_start_time, minute) as duration_of_boarding_m,
-    time_diff(fo.baggage_loading_end_time, fo.baggage_loading_start_time, minute) as duration_of_baggage_landing_m,
+    datetime_diff(fo.boarding_end_datetime, fo.boarding_start_datetime, minute) as duration_of_boarding_m,
+    datetime_diff(fo.baggage_loading_end_datetime, fo.baggage_loading_start_datetime, minute) as duration_of_baggage_landing_m,
 
     coalesce(sa.count_of_tickets_sold, 0) as count_of_tickets_sold,
     coalesce(sa.tickets_revenue, 0) as tickets_revenue,
