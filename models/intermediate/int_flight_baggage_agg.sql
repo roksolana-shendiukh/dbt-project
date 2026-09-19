@@ -32,7 +32,7 @@ actual_baggage as (
     left join {{ ref('stg_checkin_agent_flight_operation') }} as cafo
         on cafo.flight_operation_id = fo.flight_operation_id
     left join {{ ref('stg_boarding_pass') }} as bp
-        on bp.checkin_agent_flight_operation = cafo.checkin_agent_flight_operation
+        on bp.checkin_agent_flight_operation_id = cafo.checkin_agent_flight_operation_id
     left join {{ ref('stg_baggage_unit') }} as bu
         on bu.boarding_pass_id = bp.boarding_pass_id
     left join {{ ref('stg_baggage_unit_checkin_payment') }} as bucp
