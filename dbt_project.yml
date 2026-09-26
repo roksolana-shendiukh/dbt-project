@@ -24,3 +24,4 @@ models:
       +materialized: view
     marts:
       +materialized: table
+      +schema: airshero_marts
