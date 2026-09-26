@@ -24,6 +24,13 @@ select
     actual_arrival_time,
     departure_deviation_from_schedule_m,
     arrival_deviation_from_schedule_m,
+    departure_deviation_from_schedule_m <= 15 as is_on_time,
+    case
+        when departure_deviation_from_schedule_m < 0 then 'early'
+        when departure_deviation_from_schedule_m <= 15 then 'on_time'
+        when departure_deviation_from_schedule_m <= 60 then 'delay_15_60m'
+        else 'delay_over_60m'
+    end as delay_bucket,
     duration_of_boarding_m,
     duration_of_baggage_landing_m,
     count_of_tickets_sold,
